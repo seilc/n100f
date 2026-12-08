@@ -163,8 +163,9 @@ class ProjectConfig:
         self.build_rels: bool = True  # Build REL files
         self.check_sha_path: Optional[Path] = None  # Path to version.sha1
         self.config_path: Optional[Path] = None  # Path to config.yml
-        # (original DOL, patched DOL, address): a DOL copy whose header entry is set to the
-        # address, for a DOL whose real entry isn't __start (dtk finds the init tables from it)
+        # (original DOL, patched DOL, address), a DOL copy whose header entry is set to the
+        # address. It serves a DOL whose real entry isn't __start, since dtk finds the init
+        # tables from the entry.
         self.split_entry_patch: Optional[Tuple[Path, Path, int]] = None
         self.generate_map: bool = False  # Generate map file(s)
         self.asflags: Optional[List[str]] = None  # Assembler flags

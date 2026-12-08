@@ -230,11 +230,13 @@ elif args.warn == "off":
 elif args.warn == "error":
     cflags_base.append("-W error")
 
-# Game code flags: CW GC 1.3.2 (Scooby's game code compiler). BFBB's game code flags
-# (its configure.py) minus `-pragma "cpp_extensions on"` and `-gccinc` (set for BFBB's own
-# source; open for Scooby), and `-str reuse,readonly` without `pool` (more Scooby functions
-# reproduced without it). Unlike BFBB: `-char signed` (Scooby sign-extends chars), `-O4,s`
-# (lmw/stmw for two registers) and `-common off` (xPar's gParPool sits in its object's .bss).
+# Game code flags for CW GC 1.3.2, Scooby's game code compiler.
+# They start from BFBB's game code flags, in its configure.py, with these changes:
+# - no `-pragma "cpp_extensions on"` or `-gccinc`, set for BFBB's own source (open for Scooby)
+# - `-str reuse,readonly` without `pool`, since more Scooby functions are reproduced without it
+# - `-char signed`, since Scooby sign-extends chars
+# - `-O4,s`, for lmw/stmw over two registers
+# - `-common off`, since xPar's gParPool sits in its object's .bss
 cflags_game = [
     *cflags_base,
     "-lang=c++",
@@ -253,9 +255,8 @@ cflags_game = [
 
 config.linker_version = "GC/1.3.2"
 
-# Game code prefix: include/prefix.pch++, precompiled with the game flags into
-# build/<version>/include/prefix.mch (found through -i build/<version>/include) and passed to
-# every game unit with -prefix (cflags_game).
+# include/prefix.pch++ is precompiled with the game flags into build/<version>/include/prefix.mch.
+# Every game unit gets it through -prefix (cflags_game), found with -i build/<version>/include.
 config.precompiled_headers = [
     {
         "source": "prefix.pch++",
@@ -263,10 +264,11 @@ config.precompiled_headers = [
         "cflags": [f for f in cflags_game if f != "-prefix prefix.mch"],
     }
 ]
-# decomp.me contexts read the prefix header itself (scratches can't use the .mch).
+# decomp.me can't use the .mch, so its contexts read the prefix header itself.
 config.context_prefixes = {"prefix.mch": Path("include/prefix.pch++")}
 
-# Dolphin SDK flags (dolsdk2001-dec's Makefile, release libraries; Dec 17 2001 SDK).
+# Dolphin SDK flags, from dolsdk2001-dec's Makefile.
+# They are the release libraries' flags, for the Dec 17 2001 SDK.
 cflags_sdk = [
     "-O4,p",
     "-inline auto",
@@ -288,7 +290,7 @@ cflags_sdk = [
 ]
 sdk_char_signed = ["-char signed"]
 
-# Runtime library flags (BFBB's and the later games'); its compiler is not known yet.
+# Runtime library flags, as in BFBB and the later games. Their compiler is not known yet.
 cflags_runtime = [
     *cflags_base,
     "-use_lmw_stmw on",
@@ -298,8 +300,8 @@ cflags_runtime = [
     "-inline auto",
 ]
 
-# The DOL's entry is HI's stack-fill wrapper, which calls __start: dtk splits a copy whose
-# entry is __start, and the link names the wrapper as the entry.
+# The DOL's entry is HI's stack-fill wrapper, which calls __start.
+# dtk splits a copy whose entry is __start, and the link names the wrapper as the entry.
 config.split_entry_patch = (
     Path("orig") / config.version / "sys" / "main.dol",
     config.build_dir / config.version / "orig" / "main.dol",
