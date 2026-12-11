@@ -22,7 +22,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        version: [GIHE78_00]
+        version: [US]
 
     steps:
       - name: Checkout

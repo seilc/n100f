@@ -1,10 +1,10 @@
 # Scooby-Doo! Night of 100 Frights
 
-[![Build Status]][actions] [![GIHE78_00 Progress]][treemap] <!--[![Code Progress]][progress] [![Data Progress]][progress]--> [![Discord Badge]][discord]
+[![Build Status]][actions] [![US Progress]][treemap] <!--[![Code Progress]][progress] [![Data Progress]][progress]--> [![Discord Badge]][discord]
 
 [Build Status]: https://github.com/seilc/n100f/actions/workflows/build.yml/badge.svg
 [actions]: https://github.com/seilc/n100f/actions/workflows/build.yml
-[GIHE78_00 Progress]: https://img.shields.io/endpoint?url=https%3A%2F%2Fseilc.github.io%2Fn100f%2FGIHE78_00.json
+[US Progress]: https://img.shields.io/endpoint?url=https%3A%2F%2Fseilc.github.io%2Fn100f%2FUS.json
 [treemap]: https://seilc.github.io/n100f/treemap.png
 <!--
 decomp.dev progress badges (hidden until the project is registered on decomp.dev)
@@ -40,9 +40,9 @@ the source may still be guesses where the binary doesn't show them.
 
 ## Versions
 
-| Version | Disc |
-| --- | --- |
-| `GIHE78_00` | USA, first release (revision 0) |
+| Version | Disc ID | What it is |
+| --- | --- | --- |
+| `US` | `GIHE78` | USA, first release (revision 0) |
 
 ## Dependencies
 
@@ -90,7 +90,7 @@ sudo xattr -rd com.apple.quarantine '/Applications/Wine Crossover.app'
   git clone https://github.com/seilc/n100f.git
   ```
 
-- Using [Dolphin Emulator](https://dolphin-emu.org/), extract your game to `orig/GIHE78_00`.
+- Using [Dolphin Emulator](https://dolphin-emu.org/), extract your game to `orig/US`.
   - To save space, the only necessary file is `sys/main.dol`. Any others can be deleted.
 - Configure:
 
@@ -104,7 +104,7 @@ sudo xattr -rd com.apple.quarantine '/Applications/Wine Crossover.app'
   ninja
   ```
 
-  The game's executable is written to `build/GIHE78_00/main.dol`.
+  The game's executable is written to `build/US/main.dol`.
 
 ## Running
 

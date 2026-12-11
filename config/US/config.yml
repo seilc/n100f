@@ -1,10 +1,10 @@
 # The DOL's entry is an HI stack-fill wrapper that calls __start, so dtk splits a copy
 # with the entry set to __start (configure.py's split_entry_patch).
-object: build/GIHE78_00/orig/main.dol
+object: build/US/orig/main.dol
 hash: 11fe17e524a1c666ba6b2b3f8cebe24f75ec5ab8
-symbols: config/GIHE78_00/symbols.txt
-splits: config/GIHE78_00/splits.txt
-ldscript_template: config/GIHE78_00/ldscript.tpl
+symbols: config/US/symbols.txt
+splits: config/US/splits.txt
+ldscript_template: config/US/ldscript.tpl
 add_relocations:
 # Hardcoded addresses dtk leaves as numbers (TRK, Bink yuv).
 - source: .init:0x8000338C

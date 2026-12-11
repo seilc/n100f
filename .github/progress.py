@@ -38,7 +38,7 @@ import sys
 from pathlib import Path
 
 GAME = "Scooby"
-VERSIONS = ["GIHE78_00"]
+VERSIONS = ["US"]
 MAIN_VERSIONS = VERSIONS  # a line each, the other versions share one
 USERNAME = "Mastermind"
 CATEGORY = "game"

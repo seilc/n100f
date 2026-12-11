@@ -29,7 +29,7 @@ from tools.project import (
 # Game versions
 DEFAULT_VERSION = 0
 VERSIONS = [
-    "GIHE78_00",  # 0: Rev 0 (disc revision 0, built Apr 16 2002)
+    "US",  # 0: GIHE78, Rev 0 (disc revision 0, built Apr 16 2002)
 ]
 
 parser = argparse.ArgumentParser()
